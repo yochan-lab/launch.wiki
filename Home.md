@@ -29,7 +29,11 @@ Everything but builds, ide config, and log files. The .gitignore should help fig
 
 How to add a submodule
 ----------------------
-The easiest way is to have an existing repo somewhere (be it a fork or a new repo on Github), and tell git to track it with `git submodule add -b master http://github.com/yochan-lab/repo.git src/repo`. DO NOT USE `catkin create pkg` unless you make and link a repo first. If you did it right, any changes within each package will not be added to the workspace repo, only its own one.
+The easiest way is to have an existing repo somewhere (be it a fork or a new repo on Github), and tell git to track it with `git submodule add -b master http://github.com/yochan-lab/repo.git src/repo`. 
+
+If you have used `catkin create pkg` or have local sources, move them into another folder, create the submodule as in the previous, and then copy the changes (or push to the repo and pull them back down). 
+
+Long story short: when pushed to remote, the src folder should not have any subfolders, just links to other repositories.
 
 Coding Standards:
 =================
