@@ -5,15 +5,15 @@ Installing
 1. Install ROS indigo or hydro and catkin_tools.
 2. Clone this repo with a branch according to the bot and change into it.
 3. If you want to use a non-default branch, change now (`git checkout origin/branch`)
-4. Run `git submodule init`, then `git submodule update`
+4. Run `git submodule init`, then `git submodule update --remote`
 5. Run `catkin init` and then `catkin build`
-6. Change into the launch folder.
-7. Run `roslaunch startup.launch`
+6. Source the `env.sh` (or source `env.sh install` for install config)
+7. Run `roslaunch launch/launchfile.launch`
 
 Updating
 --------
 1. Update the launch files: `git pull`
-2. Update the source files: `git submodule update`
+2. Update the source files: `git submodule update --remote`
 3. Build the updated files: `catkin build`
 
 Developing
@@ -29,7 +29,7 @@ Everything but builds, ide config, and log files. The .gitignore should help fig
 
 How to add a submodule
 ----------------------
-The easiest way is to have an existing repo somewhere (be it a fork or a new repo on Github), and tell git to track it with `git submodule add -b master http://github.com/yochan-lab/repo.git src/repo`. 
+The easiest way is to have an existing repo somewhere (be it a fork or a new repo on Github), and tell git to track it with `git submodule add -b master http://github.com/yochan-lab/repo.git src/repo`. DO NOT USE `catkin create pkg` unless you make and link a repo first. If you did it right, any changes within each package will not be added to the workspace repo, only its own one.
 
 Coding Standards:
 =================
